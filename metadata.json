@@ -1,0 +1,6 @@
+{
+  "name": "GATE CS CBT Platform",
+  "description": "TCS iON-inspired GATE CS/IT mock examination engine with full-screen integrity monitoring, scientific calculator, performance analytics, and automated Google Drive PDF question ingestion powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

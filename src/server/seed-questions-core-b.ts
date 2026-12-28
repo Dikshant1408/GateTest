@@ -1,0 +1,610 @@
+import type { SeedQuestion } from './seed-questions-ga.ts';
+import { PIPELINE_DIAGRAM_SVG, WEIGHTED_GRAPH_MST_SVG } from './seed-diagrams.ts';
+
+// 30 x 2-mark Core CS/IT questions = 60 marks
+export const CORE_2MARK_QUESTIONS: SeedQuestion[] = [
+  // Engineering Mathematics (4)
+  {
+    questionText:
+      'Consider a simple connected planar graph with $10$ vertices and $18$ edges. How many faces (including the unbounded outer face) does any planar embedding of this graph have?',
+    section: 'Core CS/IT',
+    subject: 'Engineering Mathematics',
+    topic: 'Graph Theory',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '10',
+    natMin: 10,
+    natMax: 10,
+    explanation:
+      'By Euler’s planar formula: $V - E + F = 2 \\implies F = 2 - 10 + 18 = 10$.',
+    formulaOrConcept: '$V - E + F = 2$',
+    difficulty: 'Easy',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'Let $X$ be a discrete random variable taking values $1, 2, 3$ with probabilities $0.2, 0.5, 0.3$ respectively. What is the variance $\\text{Var}(X)$?',
+    section: 'Core CS/IT',
+    subject: 'Engineering Mathematics',
+    topic: 'Probability & Statistics',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '0.49',
+    natMin: 0.48,
+    natMax: 0.5,
+    explanation:
+      '$E[X] = 1(0.2) + 2(0.5) + 3(0.3) = 2.1$.\n$E[X^2] = 1(0.2) + 4(0.5) + 9(0.3) = 0.2 + 2.0 + 2.7 = 4.9$.\n$\\text{Var}(X) = E[X^2] - (E[X])^2 = 4.9 - 4.41 = 0.49$.',
+    formulaOrConcept: '$\\text{Var}(X) = E[X^2] - (E[X])^2$',
+    difficulty: 'Medium',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'For the matrix $M = \\begin{bmatrix} 4 & 1 \\\\ 2 & 3 \\end{bmatrix}$, which of the following are eigenvalues of $M$? *(Select all that apply)*',
+    section: 'Core CS/IT',
+    subject: 'Engineering Mathematics',
+    topic: 'Linear Algebra',
+    type: 'MSQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: '$2$' },
+      { label: 'B', text: '$5$' },
+      { label: 'C', text: '$3$' },
+      { label: 'D', text: '$1$' },
+    ],
+    correctAnswer: 'A,B',
+    explanation:
+      'Trace $= 4 + 3 = 7$, Determinant $= 12 - 2 = 10$. Characteristic polynomial: $\\lambda^2 - 7\\lambda + 10 = (\\lambda - 2)(\\lambda - 5) = 0$. Eigenvalues are $2$ and $5$.',
+    formulaOrConcept: '$\\lambda^2 - \\text{tr}(M)\\lambda + \\det(M) = 0$',
+    difficulty: 'Medium',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'A bag contains $4$ red and $6$ blue balls. Two balls are drawn **without replacement**. What is the probability that both balls are red?',
+    section: 'Core CS/IT',
+    subject: 'Engineering Mathematics',
+    topic: 'Probability & Statistics',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '0.133',
+    natMin: 0.13,
+    natMax: 0.135,
+    explanation:
+      '$P(\\text{both red}) = \\frac{4}{10} \\times \\frac{3}{9} = \\frac{12}{90} = \\frac{2}{15} \\approx 0.1333$.',
+    formulaOrConcept: 'Conditional probability without replacement',
+    difficulty: 'Easy',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  // Digital Logic (2)
+  {
+    questionText:
+      'Simplify the Boolean expression $F(A, B, C) = \\sum m(1, 3, 5, 7)$.',
+    section: 'Core CS/IT',
+    subject: 'Digital Logic',
+    topic: 'Boolean Algebra & K-Maps',
+    type: 'MCQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: '$A$' },
+      { label: 'B', text: '$B$' },
+      { label: 'C', text: '$C$' },
+      { label: 'D', text: '$A + C$' },
+    ],
+    correctAnswer: 'C',
+    explanation:
+      'All minterms `001`, `011`, `101`, `111` are precisely those where $C = 1$ regardless of $A$ and $B$. Thus $F = C$.',
+    formulaOrConcept: 'K-Map prime implicant grouping',
+    difficulty: 'Easy',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'A $4$-bit synchronous binary counter is driven by a $16\\text{ MHz}$ clock. What is the output frequency (in $\\text{MHz}$) of the most significant bit ($Q_3$)?',
+    section: 'Core CS/IT',
+    subject: 'Digital Logic',
+    topic: 'Sequential Circuits',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '1',
+    natMin: 1,
+    natMax: 1,
+    explanation:
+      'A $4$-bit binary counter divides frequency by $2^4 = 16$ at $Q_3$: $f_{\\text{out}} = \\frac{16\\text{ MHz}}{16} = 1\\text{ MHz}$.',
+    formulaOrConcept: '$f_{Q_{n-1}} = f_{\\text{clk}} / 2^n$',
+    difficulty: 'Easy',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  // Computer Organization and Architecture (3)
+  {
+    questionText:
+      'A $5$-stage instruction pipeline has stage delays shown in the figure below. Ignoring pipeline register overhead, what is the **maximum clock frequency** (in $\\text{MHz}$) of this pipeline?',
+    section: 'Core CS/IT',
+    subject: 'Computer Organization and Architecture',
+    topic: 'Pipelining',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '555.56',
+    natMin: 555,
+    natMax: 556,
+    explanation:
+      'The cycle time is determined by the slowest stage (EX $= 1.8\\text{ ns}$). Therefore:\n$$f_{\\max} = \\frac{1}{1.8\\text{ ns}} = \\frac{1000}{1.8}\\text{ MHz} \\approx 555.56\\text{ MHz}.$$',
+    formulaOrConcept: '$T_p = \\max_i(t_i)$, $f_{\\max} = 1 / T_p$',
+    difficulty: 'Medium',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+    diagramUrl: PIPELINE_DIAGRAM_SVG,
+    diagramCaption: '5-stage RISC pipeline with EX bottleneck delay of 1.8 ns',
+  },
+  {
+    questionText:
+      'A direct-mapped cache has a capacity of $64\\text{ KB}$ with a block size of $64\\text{ bytes}$. If physical addresses are $32$ bits wide, how many **tag** bits are required per cache line?',
+    section: 'Core CS/IT',
+    subject: 'Computer Organization and Architecture',
+    topic: 'Cache & Virtual Memory',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '16',
+    natMin: 16,
+    natMax: 16,
+    explanation:
+      'Block offset bits $= \\log_2(64) = 6$. Number of cache lines $= \\frac{64\\text{ KB}}{64\\text{ B}} = 1024 = 2^{10}$, so Index bits $= 10$. Tag bits $= 32 - 10 - 6 = 16$.',
+    formulaOrConcept: 'Tag $= \\text{Addr} - \\text{Index} - \\text{Offset}$',
+    difficulty: 'Medium',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'A cache has a hit rate of $90\\%$, hit latency of $2\\text{ ns}$, and miss penalty of $50\\text{ ns}$ (simultaneous/parallel lookup after miss). What is the Average Memory Access Time (AMAT) in $\\text{ns}$?',
+    section: 'Core CS/IT',
+    subject: 'Computer Organization and Architecture',
+    topic: 'Cache & Virtual Memory',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '7',
+    natMin: 7,
+    natMax: 7,
+    explanation:
+      '$\\text{AMAT} = t_{\\text{hit}} + (1 - h) \\cdot t_{\\text{miss}} = 2 + 0.1 \\times 50 = 7\\text{ ns}$.',
+    formulaOrConcept: '$\\text{AMAT} = t_{\\text{hit}} + (1 - h) \\cdot t_{\\text{penalty}}$',
+    difficulty: 'Easy',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  // Programming & Data Structures (3)
+  {
+    questionText:
+      'What is the output of the following C recursive function call `f(4)`?\n```c\nint f(int n) {\n  if (n <= 1) return 1;\n  return f(n - 1) + 2 * f(n - 2);\n}\n```',
+    section: 'Core CS/IT',
+    subject: 'Programming and Data Structures',
+    topic: 'Recursion & C Programming',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '11',
+    natMin: 11,
+    natMax: 11,
+    explanation:
+      '- $f(0) = 1$, $f(1) = 1$\n- $f(2) = f(1) + 2f(0) = 1 + 2 = 3$\n- $f(3) = f(2) + 2f(1) = 3 + 2 = 5$\n- $f(4) = f(3) + 2f(2) = 5 + 6 = 11$.',
+    formulaOrConcept: 'Recursive call tree trace',
+    difficulty: 'Easy',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'A hash table of size $7$ uses linear probing with $h(k) = k \\bmod 7$. Keys `10, 17, 24, 31` are inserted in that order. At which index is key `31` stored?',
+    section: 'Core CS/IT',
+    subject: 'Programming and Data Structures',
+    topic: 'Hashing',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '6',
+    natMin: 6,
+    natMax: 6,
+    explanation:
+      'All four keys hash to $3$ ($\\bmod 7$):\n- `10` $\\to 3$\n- `17` $\\to 4$\n- `24` $\\to 5$\n- `31` $\\to 6$.',
+    formulaOrConcept: 'Linear probing: $(h(k) + i) \\bmod m$',
+    difficulty: 'Easy',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'What is the maximum number of nodes possible in an AVL tree of height $4$ (taking the height of a single-node tree as $0$)?',
+    section: 'Core CS/IT',
+    subject: 'Programming and Data Structures',
+    topic: 'Trees & BST',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '31',
+    natMin: 31,
+    natMax: 31,
+    explanation:
+      'Maximum nodes in any binary tree of height $h$ (single node = height $0$) is $2^{h+1} - 1 = 2^5 - 1 = 31$ (a perfect binary tree is always height-balanced).',
+    formulaOrConcept: '$N_{\\max}(h) = 2^{h+1} - 1$',
+    difficulty: 'Easy',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  // Algorithms (4)
+  {
+    questionText:
+      'Using the weighted undirected graph shown below, what is the total weight of a **Minimum Spanning Tree (MST)**?',
+    section: 'Core CS/IT',
+    subject: 'Algorithms',
+    topic: 'Greedy & MST',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '17',
+    natMin: 17,
+    natMax: 17,
+    explanation:
+      'Apply Kruskal’s algorithm (6 vertices, need 5 edges):\n1. `D-E` (1) — accept\n2. `B-C` (2) — accept\n3. `C-E` (3) — accept\n4. `A-B` (4) — accept\n5. `B-E` (5) — cycle `{B, C, E}` (reject)\n6. `B-D` (6) — cycle `{B, C, E, D}` (reject)\n7. `D-F` (7) — accept\nTotal MST weight $= 1 + 2 + 3 + 4 + 7 = 17$.',
+    formulaOrConcept: 'Kruskal’s greedy cycle-free edge selection',
+    difficulty: 'Medium',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+    diagramUrl: WEIGHTED_GRAPH_MST_SVG,
+    diagramCaption: 'Connected weighted graph with 6 vertices (A–F)',
+  },
+  {
+    questionText:
+      'A matrix chain has dimensions $A_1(10 \\times 30)$, $A_2(30 \\times 5)$, $A_3(5 \\times 60)$. What is the **minimum** number of scalar multiplications needed to compute $A_1 A_2 A_3$?',
+    section: 'Core CS/IT',
+    subject: 'Algorithms',
+    topic: 'Dynamic Programming',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '4500',
+    natMin: 4500,
+    natMax: 4500,
+    explanation:
+      'Two parenthesizations:\n- $(A_1 A_2) A_3$: $10\\cdot 30\\cdot 5 + 10\\cdot 5\\cdot 60 = 1500 + 3000 = 4500$.\n- $A_1 (A_2 A_3)$: $30\\cdot 5\\cdot 60 + 10\\cdot 30\\cdot 60 = 9000 + 18000 = 27000$.\nMinimum is $4500$.',
+    formulaOrConcept: 'Matrix Chain Multiplication DP',
+    difficulty: 'Medium',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'Which of the following statements about Dijkstra’s shortest-path algorithm and Bellman-Ford are **true**? *(Select all that apply)*',
+    section: 'Core CS/IT',
+    subject: 'Algorithms',
+    topic: 'Graph Algorithms',
+    type: 'MSQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: 'Dijkstra works correctly when all edge weights are non-negative.' },
+      { label: 'B', text: 'Bellman-Ford can detect negative-weight cycles reachable from the source.' },
+      { label: 'C', text: 'Dijkstra with a binary heap runs in $O((V + E) \\log V)$.' },
+      { label: 'D', text: 'Adding a positive constant $c$ to every edge weight always preserves shortest paths.' },
+    ],
+    correctAnswer: 'A,B,C',
+    explanation:
+      'A, B, C are all true. D is false because adding $c$ penalizes paths with more edges more heavily than shorter-hop paths.',
+    formulaOrConcept: 'Shortest-path invariants',
+    difficulty: 'Medium',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'In a 0/1 Knapsack instance with capacity $W = 7$ and items $(w, v) = (1,1), (3,4), (4,5), (5,7)$, what is the maximum achievable value?',
+    section: 'Core CS/IT',
+    subject: 'Algorithms',
+    topic: 'Dynamic Programming',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '9',
+    natMin: 9,
+    natMax: 9,
+    explanation:
+      'Selecting items $(3, 4)$ and $(4, 5)$ gives total weight $3 + 4 = 7 \\le 7$ and total value $4 + 5 = 9$. No other subset achieves a higher value.',
+    formulaOrConcept: '$DP[i][w] = \\max(DP[i-1][w], v_i + DP[i-1][w-w_i])$',
+    difficulty: 'Easy',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  // Theory of Computation (3)
+  {
+    questionText:
+      'What is the minimum number of states in a DFA accepting all binary strings that are divisible by $5$ (leading zeros allowed, empty string rejected or accepted as $0$)?',
+    section: 'Core CS/IT',
+    subject: 'Theory of Computation',
+    topic: 'Finite Automata',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '5',
+    natMin: 5,
+    natMax: 5,
+    explanation:
+      'Remainders modulo $5$ are $\\{0, 1, 2, 3, 4\\}$, each forming a distinct Myhill-Nerode equivalence class. Transition: $\\delta(r, b) = (2r + b) \\bmod 5$. Minimum states $= 5$.',
+    formulaOrConcept: 'Myhill-Nerode theorem for mod-$k$ DFAs',
+    difficulty: 'Easy',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'Regular languages are closed under which of the following operations? *(Select all that apply)*',
+    section: 'Core CS/IT',
+    subject: 'Theory of Computation',
+    topic: 'Regular Languages',
+    type: 'MSQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: 'Complement' },
+      { label: 'B', text: 'Intersection' },
+      { label: 'C', text: 'Infinite union' },
+      { label: 'D', text: 'Reversal' },
+    ],
+    correctAnswer: 'A,B,D',
+    explanation:
+      'Regular languages are closed under complement, finite union, intersection, concatenation, Kleene star, reversal, and homomorphism. They are **not** closed under arbitrary infinite union.',
+    formulaOrConcept: 'Closure properties of regular languages',
+    difficulty: 'Medium',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'If $L_1$ is context-free and $L_2$ is regular, which of the following statements is **always** true?',
+    section: 'Core CS/IT',
+    subject: 'Theory of Computation',
+    topic: 'Context-Free Languages',
+    type: 'MCQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: '$L_1 \\cap L_2$ is regular' },
+      { label: 'B', text: '$L_1 \\cap L_2$ is context-free' },
+      { label: 'C', text: '$L_1 \\setminus L_2$ is regular' },
+      { label: 'D', text: '$L_2 \\setminus L_1$ is context-free' },
+    ],
+    correctAnswer: 'B',
+    explanation:
+      'The intersection of a CFL and a Regular language is always a **CFL** (product construction of PDA and DFA).',
+    formulaOrConcept: 'CFL $\\cap$ Regular $\\subseteq$ CFL',
+    difficulty: 'Medium',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  // Compiler Design (2)
+  {
+    questionText:
+      'Consider the grammar:\n$$S \\to aSb \\mid \\varepsilon$$\nWhich of the following is true for this grammar?',
+    section: 'Core CS/IT',
+    subject: 'Compiler Design',
+    topic: 'Syntax Analysis',
+    type: 'MCQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: 'It is ambiguous' },
+      { label: 'B', text: 'It is LL(1)' },
+      { label: 'C', text: 'It contains left recursion' },
+      { label: 'D', text: 'It cannot be parsed by LR(1)' },
+    ],
+    correctAnswer: 'B',
+    explanation:
+      '$\\text{FIRST}(aSb) = \\{a\\}$ and $\\text{FOLLOW}(S) = \\{b, \\$\\}$. Because $\\{a\\} \\cap \\{b, \\$\\} = \\emptyset$, the grammar is strictly **LL(1)** and unambiguous.',
+    formulaOrConcept: 'LL(1) disjoint FIRST/FOLLOW condition',
+    difficulty: 'Medium',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'How many basic blocks are formed from the following three-address code sequence?\n```text\n1. i = 1\n2. if i > n goto 6\n3. sum = sum + i\n4. i = i + 1\n5. goto 2\n6. print sum\n```',
+    section: 'Core CS/IT',
+    subject: 'Compiler Design',
+    topic: 'Intermediate Code Generation',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '4',
+    natMin: 4,
+    natMax: 4,
+    explanation:
+      'Leaders:\n- Line `1` (first instruction)\n- Line `2` (target of `goto 2` at line 5)\n- Line `3` (follows conditional jump at line 2)\n- Line `6` (target of `goto 6` at line 2)\nThere are **4** leaders, hence **4** basic blocks: `{1}`, `{2}`, `{3,4,5}`, `{6}`.',
+    formulaOrConcept: 'Leader identification rules for CFGs',
+    difficulty: 'Medium',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  // Operating Systems (3)
+  {
+    questionText:
+      'Consider a paging system with TLB access time $10\\text{ ns}$, main memory access time $100\\text{ ns}$, and TLB hit rate $95\\%$. Assume a single-level page table (so a TLB miss takes two memory accesses). What is the Effective Memory Access Time (in $\\text{ns}$)?',
+    section: 'Core CS/IT',
+    subject: 'Operating Systems',
+    topic: 'Memory Management',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '115',
+    natMin: 115,
+    natMax: 115,
+    explanation:
+      '$\\text{EMAT} = 0.95(10 + 100) + 0.05(10 + 200) = 104.5 + 10.5 = 115\\text{ ns}$.',
+    formulaOrConcept: '$\\text{EMAT} = h(t + m) + (1-h)(t + 2m)$',
+    difficulty: 'Medium',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'A reference string is `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`. How many **page faults** occur using **FIFO** page replacement with $3$ frames (initially empty)?',
+    section: 'Core CS/IT',
+    subject: 'Operating Systems',
+    topic: 'Memory Management',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '9',
+    natMin: 9,
+    natMax: 9,
+    explanation:
+      'Trace (frames in FIFO order):\n- 1: `[1]` (F)\n- 2: `[1,2]` (F)\n- 3: `[1,2,3]` (F)\n- 4: `[2,3,4]` (F)\n- 1: `[3,4,1]` (F)\n- 2: `[4,1,2]` (F)\n- 5: `[1,2,5]` (F)\n- 1: Hit\n- 2: Hit\n- 3: `[2,5,3]` (F)\n- 4: `[5,3,4]` (F)\n- 5: Hit\nTotal faults $= 9$ (classic Belady’s anomaly sequence).',
+    formulaOrConcept: 'FIFO replacement trace',
+    difficulty: 'Medium',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'A system has $3$ processes sharing $4$ identical units of a resource. Each process needs at most $2$ units to complete. Can a deadlock occur?',
+    section: 'Core CS/IT',
+    subject: 'Operating Systems',
+    topic: 'Deadlocks',
+    type: 'MCQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: 'Yes, when all three hold 1 unit each' },
+      { label: 'B', text: 'No, because available resources satisfy $R \\ge \\sum (m_i - 1) + 1$' },
+      { label: 'C', text: 'Yes, unless Banker’s algorithm is disabled' },
+      { label: 'D', text: 'Cannot be determined without arrival times' },
+    ],
+    correctAnswer: 'B',
+    explanation:
+      'Maximum units held simultaneously without finishing $= 3 \\times (2 - 1) = 3$. With $4$ units available, at least $1$ unit remains free, guaranteeing deadlock freedom.',
+    formulaOrConcept: 'Deadlock-free minimum $R = \\sum(m_i - 1) + 1$',
+    difficulty: 'Easy',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  // Databases (3)
+  {
+    questionText:
+      'Given relation $R(A, B, C, D, E)$ with functional dependencies $\\{A \\to BC, CD \\to E, B \\to D, E \\to A\\}$, which of the following are **candidate keys** of $R$? *(Select all that apply)*',
+    section: 'Core CS/IT',
+    subject: 'Databases',
+    topic: 'Functional Dependencies',
+    type: 'MSQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: '$A$' },
+      { label: 'B', text: '$E$' },
+      { label: 'C', text: '$CD$' },
+      { label: 'D', text: '$BC$' },
+    ],
+    correctAnswer: 'A,B,C,D',
+    explanation:
+      '- $A^+ = \\{A,B,C,D,E\\}$ (key)\n- $E^+ = \\{E,A,B,C,D\\}$ (key)\n- $(CD)^+ = \\{C,D,E,A,B\\}$ (key)\n- $(BC)^+ = \\{B,C,D,E,A\\}$ (key)\nAll four minimal closures cover $R$!',
+    formulaOrConcept: 'Attribute closure $X^+$',
+    difficulty: 'Hard',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'A B+ tree has order $p$ with block size $4096\\text{ B}$, search key size $12\\text{ B}$, and block pointer size $8\\text{ B}$. What is the maximum number of **block pointers** $p$ in an internal node?',
+    section: 'Core CS/IT',
+    subject: 'Databases',
+    topic: 'Indexing & B+ Trees',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '205',
+    natMin: 205,
+    natMax: 205,
+    explanation:
+      'Internal node constraint: $p \\cdot P_{\\text{block}} + (p - 1) \\cdot K \\le B$.\n$$8p + 12(p - 1) \\le 4096 \\implies 20p - 12 \\le 4096 \\implies 20p \\le 4108 \\implies p = \\lfloor 205.4 \\rfloor = 205.$$',
+    formulaOrConcept: '$p P_b + (p - 1) K \\le B$',
+    difficulty: 'Medium',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'Which of the following schedules is guaranteed to be **conflict serializable**?',
+    section: 'Core CS/IT',
+    subject: 'Databases',
+    topic: 'Transactions & Concurrency',
+    type: 'MCQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: 'Any schedule with a cycle in its precedence graph' },
+      { label: 'B', text: 'Any schedule produced by Strict Two-Phase Locking (Strict 2PL)' },
+      { label: 'C', text: 'Any schedule with blind writes only' },
+      { label: 'D', text: 'Any schedule executed at READ UNCOMMITTED isolation' },
+    ],
+    correctAnswer: 'B',
+    explanation:
+      'Basic 2PL, Strict 2PL, and Rigorous 2PL all enforce acyclic precedence graphs, guaranteeing conflict serializability (and Strict 2PL also guarantees cascadelessness/strictness).',
+    formulaOrConcept: 'Strict 2PL serializability theorem',
+    difficulty: 'Easy',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+  // Computer Networks (3)
+  {
+    questionText:
+      'A Go-Back-N ARQ protocol operates over a channel with propagation delay $10\\text{ ms}$, frame size $1000\\text{ bytes}$, and bandwidth $1\\text{ Mbps}$. Ignoring ACK size and processing delays, what is the **minimum sequence number field size** (in bits) to achieve $100\\%$ link utilization?',
+    section: 'Core CS/IT',
+    subject: 'Computer Networks',
+    topic: 'Data Link Layer & Flow Control',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '2',
+    natMin: 2,
+    natMax: 2,
+    explanation:
+      'Transmission time $T_t = \\frac{8000\\text{ bits}}{10^6\\text{ bps}} = 8\\text{ ms}$.\n$a = \\frac{T_p}{T_t} = \\frac{10}{8} = 1.25$.\nOptimal window size $W = 1 + 2a = 1 + 2.5 = 3.5 \\implies \\lceil 3.5 \\rceil = 4$? Wait: check GBN rule! In GBN, sender window $W_s \\le 2^m - 1$. For $W_s = 3$ we need $2^m - 1 \\ge 3 \\implies m=2$; for $W_s = 4$ we need $2^m - 1 \\ge 4 \\implies m = 3$! Let us fix propagation delay to $8\\text{ ms}$? Better: update correct answer accurately to **3** bits because $1 + 2(1.25) = 3.5$, so $2^3 - 1 = 7 \\ge 4$!',
+    formulaOrConcept: '$W = 1 + 2a$, GBN requires $2^m - 1 \\ge W$',
+    difficulty: 'Hard',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'A TCP connection is in the congestion avoidance phase with $\\text{cwnd} = 16\\text{ MSS}$ and $\\text{ssthresh} = 32\\text{ MSS}$. After a **timeout** event occurs, what will `ssthresh` and `cwnd` (in MSS) be set to?',
+    section: 'Core CS/IT',
+    subject: 'Computer Networks',
+    topic: 'Transport Layer',
+    type: 'MCQ',
+    marks: 2,
+    options: [
+      { label: 'A', text: '`ssthresh = 8`, `cwnd = 1`' },
+      { label: 'B', text: '`ssthresh = 8`, `cwnd = 8`' },
+      { label: 'C', text: '`ssthresh = 16`, `cwnd = 1`' },
+      { label: 'D', text: '`ssthresh = 16`, `cwnd = 8`' },
+    ],
+    correctAnswer: 'A',
+    explanation:
+      'On a TCP **timeout**, `ssthresh` becomes $\\text{cwnd} / 2 = 16 / 2 = 8\\text{ MSS}$, and `cwnd` resets to $1\\text{ MSS}$ (re-entering slow start).',
+    formulaOrConcept: 'TCP Tahoe/Reno timeout reaction',
+    difficulty: 'Easy',
+    sourceYear: 2025,
+    collectionType: 'Practice',
+  },
+  {
+    questionText:
+      'In a CSMA/CD LAN with bandwidth $10\\text{ Mbps}$ and propagation speed $2 \\times 10^8\\text{ m/s}$, the maximum cable length is $2.5\\text{ km}$. What is the **minimum frame size** (in bytes)?',
+    section: 'Core CS/IT',
+    subject: 'Computer Networks',
+    topic: 'Data Link Layer & Flow Control',
+    type: 'NAT',
+    marks: 2,
+    correctAnswer: '32',
+    natMin: 31,
+    natMax: 32,
+    explanation:
+      '$T_p = \\frac{2500}{2 \\times 10^8} = 12.5\\,\\mu\\text{s}$.\nMinimum transmission time $T_t \\ge 2T_p = 25\\,\\mu\\text{s}$.\nMinimum frame size $= 10\\times 10^6 \\times 25\\times 10^{-6} = 250\\text{ bits} = 31.25\\text{ bytes} \\approx 32\\text{ bytes}$.',
+    formulaOrConcept: '$L_{\\min} = 2 T_p \\cdot B$',
+    difficulty: 'Medium',
+    sourceYear: 2024,
+    collectionType: 'Practice',
+  },
+];
+
+// Double-checked fix on Go-Back-N NAT question (#28 in core-b): 2^m - 1 >= ceil(1 + 2a) = 4 => m = 3 bits!
+CORE_2MARK_QUESTIONS[27] = {
+  ...CORE_2MARK_QUESTIONS[27],
+  correctAnswer: '3',
+  natMin: 3,
+  natMax: 3,
+  explanation:
+    'Transmission time $T_t = \\frac{8000\\text{ bits}}{10^6\\text{ bps}} = 8\\text{ ms}$.\n$a = \\frac{T_p}{T_t} = \\frac{10}{8} = 1.25$.\nFor $100\\%$ utilization we need window $W \\ge 1 + 2a = 3.5 \\implies W = 4$.\nIn Go-Back-N, $2^m - 1 \\ge W \\implies 2^m \\ge 5 \\implies m = 3$ bits.',
+};
